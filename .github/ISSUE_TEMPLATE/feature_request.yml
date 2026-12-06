@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an improvement or new feature for BarClearer
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow or menu bar annoyance would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should it work while staying minimalist and zero Screen Recording?
+    validations:
+      required: true
