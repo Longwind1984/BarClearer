@@ -1,5 +1,30 @@
 # WORKLOG
 
+## 2026-12-06 · 视觉体系全面换装「黑曜石天幕 Obsidian Veil」并发布 v1.0.1
+
+### 做了什么
+1. **重塑 App 图标与多尺寸构建管线**：
+   - 将长虹熏黑玻璃 + 拉丝钛金滑块的「Obsidian Veil」原画沉淀为 `Resources/AppIconSource.png`，升级 `scripts/generate-icon.swift` 按 Apple macOS HIG 连续圆角规范（`9.8%` 边距、`22.37%` 圆角半径 + 钛金内高光边）自动生成 16–1024px `.iconset`、`Resources/AppIcon.icns` 及 512px `docs/assets/app-icon.png`，在 20–32px 小尺寸下轮廓依然锐利清晰。
+2. **统一弹窗内部与 GitHub 门面视觉语言**：
+   - 在 `SettingsPopoverView.swift` 引入 `ObsidianPalette` 明暗自适应令牌（暗色冰晶青 `#7DD3FC` / 亮色光学青 `#0284C7`、0.5pt 精密发丝边、微光状态点），并在浮层顶栏嵌入 24px 品牌应用图标。
+   - 重绘 1280×640 哑光曜石钛风格 `docs/assets/social-preview.png` 与 `docs/assets/icon-styles.svg`，同步更新三语 README 徽章配色、版本 `1.0.1` 与 `CHANGELOG.md`。
+
+### 关键决策与被否决的备选
+- **选定方向 B「黑曜石天幕」并否决方向 A「冰川棱镜」**：两者在 1024px 均具高级光学质感，但经 20–64px 实寸 Dock/Spotlight 对比，方向 A 浅色玻璃在小尺寸下对比度偏柔、不易秒辨，方向 B 的高反差钛金滑块与哑光曜石底在任意尺寸和明暗壁纸下均清晰利落。
+- **版本顺延发布 `v1.0.1` 而非覆盖 `v1.0.0` 标签**：保持公开仓库语义化版本与 `CHANGELOG.md` 记录完整可追溯，`/releases/latest` 自动指向最新装机包。
+
+### 当前状态
+- `./scripts/test.sh` 15/15 全绿零警告；隐私扫描 0 命中；本机 `/Applications/BarClearer.app` 已更新重启运行，公开仓库 `main` 与 `v1.0.1` Release 均已同步发布。
+
+### 未尽事项与已知问题
+- GitHub 仓库 Social Preview 需在 Settings → General → Social preview 手动上传新版 `docs/assets/social-preview.png`。
+
+### 文件级变更清单
+- 新增 `Resources/AppIconSource.png`
+- 重绘 `Resources/AppIcon.icns`、`docs/assets/app-icon.png`、`docs/assets/social-preview.png`、`docs/assets/icon-styles.svg`
+- 修改 `scripts/generate-icon.swift`、`Sources/BarClearer/UI/SettingsPopoverView.swift`、`Resources/Info.plist`
+- 修改 `README.md`、`README.zh-CN.md`、`README.ja.md`、`CHANGELOG.md`、`WORKLOG.md`
+
 ## 2026-12-06 · 开源发布准备：三语 SEO 文档、视觉素材、隐私清理与 GitHub v1.0.0 发布
 
 ### 做了什么

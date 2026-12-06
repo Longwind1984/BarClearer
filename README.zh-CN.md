@@ -17,14 +17,14 @@
 
 <p>
   <a href="https://github.com/Longwind1984/BarClearer/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Longwind1984/BarClearer?style=flat-square&color=5B8DEF&label=Release" alt="最新版本" />
+    <img src="https://img.shields.io/github/v/release/Longwind1984/BarClearer?style=flat-square&color=38BDF8&label=Release" alt="最新版本" />
   </a>
-  <img src="https://img.shields.io/badge/macOS-27%2B-1C2238?style=flat-square&logo=apple&logoColor=white" alt="macOS 27+" />
-  <img src="https://img.shields.io/badge/架构-Apple%20Silicon-1C2238?style=flat-square" alt="Apple Silicon" />
-  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6.2+" />
-  <img src="https://img.shields.io/badge/屏幕录制权限-永不需要-2EA043?style=flat-square" alt="无需屏幕录制权限" />
+  <img src="https://img.shields.io/badge/macOS-27%2B-0B0D12?style=flat-square&logo=apple&logoColor=E8F3FF" alt="macOS 27+" />
+  <img src="https://img.shields.io/badge/架构-Apple%20Silicon-0B0D12?style=flat-square" alt="Apple Silicon" />
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-1E232B?style=flat-square&logo=swift&logoColor=F05138" alt="Swift 6.2+" />
+  <img src="https://img.shields.io/badge/屏幕录制权限-永不需要-10A16F?style=flat-square" alt="无需屏幕录制权限" />
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/协议-MIT-blue?style=flat-square" alt="MIT License" />
+    <img src="https://img.shields.io/badge/协议-MIT-0B0D12?style=flat-square" alt="MIT License" />
   </a>
 </p>
 
@@ -107,7 +107,7 @@ BarClearer 遵循严格的**最小权限原则**——无联网请求、无埋�
 
 ### 方式一：直接下载预编译 Release
 
-1. 前往 [**Releases 页面**](https://github.com/Longwind1984/BarClearer/releases/latest) 下载 `BarClearer-1.0.0-arm64.zip`。
+1. 前往 [**Releases 页面**](https://github.com/Longwind1984/BarClearer/releases/latest) 下载 `BarClearer-1.0.1-arm64.zip`。
 2. 解压后将 **`BarClearer.app`** 拖入 `/Applications/` 目录 *（`MenuBarAgent` 识别应用身份与 `SMAppService.mainApp` 登录自启均要求应用位于 `/Applications/`）*。
 3. 由于开源预编译包采用 ad-hoc 签名（未做付费 Developer ID 公证），首次运行前清除下载隔离属性即可：
    ```bash

@@ -23,10 +23,45 @@ private final class AppIconCache {
     }
 }
 
+/// Cohesive "Obsidian Veil" adaptive visual tokens synchronized with the brushed-titanium
+/// and glacial-crystal AppIcon aesthetic across both macOS Dark and Light Liquid Glass surfaces.
+private enum ObsidianPalette {
+    static func glacialAccent(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.490, green: 0.827, blue: 0.988) // #7DD3FC glacial crystal rim
+            : Color(red: 0.012, green: 0.518, blue: 0.780) // #0284C7 crisp optical cyan
+    }
+
+    static func collapsedDot(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.255, green: 0.847, blue: 0.643) // #41D8A4
+            : Color(red: 0.063, green: 0.631, blue: 0.435) // #10A16F
+    }
+
+    static func expandedDot(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.980, green: 0.749, blue: 0.286) // #FABF49
+            : Color(red: 0.851, green: 0.467, blue: 0.024) // #D97706
+    }
+
+    static func hairlineBorder(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color.white.opacity(0.11)
+            : Color.black.opacity(0.09)
+    }
+
+    static func subtleSurface(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color.white.opacity(0.055)
+            : Color.black.opacity(0.045)
+    }
+}
+
 /// Native macOS 27 Liquid Glass configuration popover (284pt wide).
 /// Structured with isolated leaf views so row hovers and 1-second countdown ticks
 /// never trigger redundant root-level re-renders.
 public struct SettingsPopoverView: View {
+    @Environment(\.colorScheme) private var colorScheme
     @Bindable private var preferences: Preferences
     private let coordinator: CollapseCoordinator
     private let onLayoutInvalidated: () -> Void
@@ -170,6 +205,7 @@ public struct SettingsPopoverView: View {
                 .padding(.vertical, 8)
         }
         .frame(width: GlassPopoverPanel.panelWidth)
+        .tint(ObsidianPalette.glacialAccent(for: colorScheme))
         .animation(.spring(response: 0.26, dampingFraction: 0.88), value: coordinator.isAccessibilityTrusted)
         .animation(.spring(response: 0.24, dampingFraction: 0.88), value: preferences.hotKeyEnabled)
         .onChange(of: coordinator.isAccessibilityTrusted) { _, _ in
@@ -267,7 +303,11 @@ public struct SettingsPopoverView: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Color.primary.opacity(0.06))
+                .fill(ObsidianPalette.subtleSurface(for: colorScheme))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(ObsidianPalette.hairlineBorder(for: colorScheme), lineWidth: 0.5)
+                )
         )
     }
 
@@ -387,7 +427,7 @@ public struct SettingsPopoverView: View {
 
     private var sectionDivider: some View {
         Rectangle()
-            .fill(Color.primary.opacity(0.09))
+            .fill(ObsidianPalette.hairlineBorder(for: colorScheme))
             .frame(height: 0.5)
     }
 
@@ -431,20 +471,34 @@ public struct SettingsPopoverView: View {
 
 /// Isolated header so 1-second auto-collapse countdown ticks only re-render this compact header.
 private struct PopoverHeaderView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let preferences: Preferences
     let coordinator: CollapseCoordinator
 
     var body: some View {
-        HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
+        let dotColor = coordinator.isCollapsed
+            ? ObsidianPalette.collapsedDot(for: colorScheme)
+            : ObsidianPalette.expandedDot(for: colorScheme)
+
+        HStack(spacing: 9) {
+            if let appIcon = NSApp.applicationIconImage {
+                Image(nsImage: appIcon)
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 24, height: 24)
+            }
+
+            VStack(alignment: .leading, spacing: 1.5) {
                 Text("BarClearer")
                     .font(.system(size: 13.5, weight: .semibold))
                     .foregroundStyle(.primary)
 
                 HStack(spacing: 5) {
                     Circle()
-                        .fill(coordinator.isCollapsed ? Color.green : Color.orange)
+                        .fill(dotColor)
                         .frame(width: 6, height: 6)
+                        .shadow(color: dotColor.opacity(0.55), radius: 2.5)
                         .animation(.easeInOut(duration: 0.2), value: coordinator.isCollapsed)
 
                     Text(statusSubtitle)
@@ -656,11 +710,14 @@ private struct UncontrollableExtraRow: View {
 
 /// 6-cell visual trigger icon picker with fluid spring-gliding selection pill (`matchedGeometryEffect`).
 private struct IconStylePickerStrip: View {
+    @Environment(\.colorScheme) private var colorScheme
     @Binding var selectedStyle: TriggerIconStyle
     @Namespace private var selectionNamespace
     @State private var hoveredStyle: TriggerIconStyle?
 
     var body: some View {
+        let accent = ObsidianPalette.glacialAccent(for: colorScheme)
+
         VStack(alignment: .leading, spacing: 5) {
             HStack {
                 Text("触发图标")
@@ -683,7 +740,7 @@ private struct IconStylePickerStrip: View {
                     } label: {
                         Image(nsImage: TriggerIconRenderer.render(style: style, isCollapsed: true))
                             .renderingMode(.template)
-                            .foregroundStyle(isSelected ? Color.accentColor : Color.primary)
+                            .foregroundStyle(isSelected ? accent : Color.primary.opacity(0.85))
                             .frame(maxWidth: .infinity)
                             .frame(height: 26)
                             .background {
@@ -691,17 +748,17 @@ private struct IconStylePickerStrip: View {
                                     RoundedRectangle(cornerRadius: 7, style: .continuous)
                                         .fill(
                                             hoveredStyle == style && !isSelected
-                                                ? Color.primary.opacity(0.085)
-                                                : Color.primary.opacity(0.04)
+                                                ? Color.primary.opacity(0.09)
+                                                : ObsidianPalette.subtleSurface(for: colorScheme)
                                         )
                                         .animation(.easeOut(duration: 0.12), value: hoveredStyle == style)
 
                                     if isSelected {
                                         RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                            .fill(Color.accentColor.opacity(0.16))
+                                            .fill(accent.opacity(colorScheme == .dark ? 0.15 : 0.12))
                                             .overlay(
                                                 RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                                    .strokeBorder(Color.accentColor.opacity(0.55), lineWidth: 1)
+                                                    .strokeBorder(accent.opacity(colorScheme == .dark ? 0.58 : 0.45), lineWidth: 0.9)
                                             )
                                             .matchedGeometryEffect(id: "iconStylePill", in: selectionNamespace)
                                     }
@@ -720,6 +777,7 @@ private struct IconStylePickerStrip: View {
 }
 
 private struct CircleIconButton: View {
+    @Environment(\.colorScheme) private var colorScheme
     let systemName: String
     let helpText: String
     let isSpinning: Bool
@@ -738,7 +796,11 @@ private struct CircleIconButton: View {
                 .frame(width: 24, height: 24)
                 .background(
                     Circle()
-                        .fill(Color.primary.opacity(isHovered ? 0.14 : 0.07))
+                        .fill(Color.primary.opacity(isHovered ? 0.14 : 0.065))
+                        .overlay(
+                            Circle()
+                                .strokeBorder(ObsidianPalette.hairlineBorder(for: colorScheme), lineWidth: 0.5)
+                        )
                         .animation(.easeOut(duration: 0.12), value: isHovered)
                 )
         }

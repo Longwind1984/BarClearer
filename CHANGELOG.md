@@ -3,6 +3,13 @@
 All notable changes to **BarClearer** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-06
+
+### Changed
+- **Obsidian Veil Visual Identity & App Icon**: Replaced the procedural placeholder icon with a precision-machined anodized obsidian-titanium & reeded smoked-glass sliding-veil icon (`Resources/AppIconSource.png` + deterministic Apple HIG squircle generator in `scripts/generate-icon.swift`) with razor-sharp legibility down to 16–32px.
+- **Cohesive Popover Visual System (`ObsidianPalette`)**: Unified the Liquid Glass configuration popover with adaptive glacial-crystal accents (`#7DD3FC` Dark / `#0284C7` Light), subtle machined hairline dividers, glowing status indicators, and the new 24px brand icon in the header.
+- **Refreshed GitHub Showcase Assets**: Updated the 1280×640 `social-preview.png`, `icon-styles.svg`, and multilingual README badges to match the Obsidian Veil palette.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

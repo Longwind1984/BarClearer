@@ -17,14 +17,14 @@
 
 <p>
   <a href="https://github.com/Longwind1984/BarClearer/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Longwind1984/BarClearer?style=flat-square&color=5B8DEF&label=Release" alt="最新リリース" />
+    <img src="https://img.shields.io/github/v/release/Longwind1984/BarClearer?style=flat-square&color=38BDF8&label=Release" alt="最新リリース" />
   </a>
-  <img src="https://img.shields.io/badge/macOS-27%2B-1C2238?style=flat-square&logo=apple&logoColor=white" alt="macOS 27+" />
-  <img src="https://img.shields.io/badge/Arch-Apple%20Silicon-1C2238?style=flat-square" alt="Apple Silicon" />
-  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6.2+" />
-  <img src="https://img.shields.io/badge/画面収録権限-一切不要-2EA043?style=flat-square" alt="画面収録権限不要" />
+  <img src="https://img.shields.io/badge/macOS-27%2B-0B0D12?style=flat-square&logo=apple&logoColor=E8F3FF" alt="macOS 27+" />
+  <img src="https://img.shields.io/badge/Arch-Apple%20Silicon-0B0D12?style=flat-square" alt="Apple Silicon" />
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-1E232B?style=flat-square&logo=swift&logoColor=F05138" alt="Swift 6.2+" />
+  <img src="https://img.shields.io/badge/画面収録権限-一切不要-10A16F?style=flat-square" alt="画面収録権限不要" />
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" />
+    <img src="https://img.shields.io/badge/License-MIT-0B0D12?style=flat-square" alt="MIT License" />
   </a>
 </p>
 
@@ -105,7 +105,7 @@
 
 ### 方法 1：ビルド済みリリースをダウンロード
 
-1. [**最新リリース**](https://github.com/Longwind1984/BarClearer/releases/latest) から `BarClearer-1.0.0-arm64.zip` をダウンロードします。
+1. [**最新リリース**](https://github.com/Longwind1984/BarClearer/releases/latest) から `BarClearer-1.0.1-arm64.zip` をダウンロードします。
 2. 解凍して **`BarClearer.app`** を `/Applications/` へ移動します。
 3. ad-hoc 署名版のため、初回起動前に隔離属性を解除して起動します：
    ```bash

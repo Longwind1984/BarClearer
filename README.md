@@ -17,14 +17,14 @@
 
 <p>
   <a href="https://github.com/Longwind1984/BarClearer/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Longwind1984/BarClearer?style=flat-square&color=5B8DEF&label=Release" alt="Latest Release" />
+    <img src="https://img.shields.io/github/v/release/Longwind1984/BarClearer?style=flat-square&color=38BDF8&label=Release" alt="Latest Release" />
   </a>
-  <img src="https://img.shields.io/badge/macOS-27%2B-1C2238?style=flat-square&logo=apple&logoColor=white" alt="macOS 27+" />
-  <img src="https://img.shields.io/badge/Arch-Apple%20Silicon-1C2238?style=flat-square" alt="Apple Silicon" />
-  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6.2+" />
-  <img src="https://img.shields.io/badge/Screen%20Recording-Never%20Required-2EA043?style=flat-square" alt="Zero Screen Recording" />
+  <img src="https://img.shields.io/badge/macOS-27%2B-0B0D12?style=flat-square&logo=apple&logoColor=E8F3FF" alt="macOS 27+" />
+  <img src="https://img.shields.io/badge/Arch-Apple%20Silicon-0B0D12?style=flat-square" alt="Apple Silicon" />
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-1E232B?style=flat-square&logo=swift&logoColor=F05138" alt="Swift 6.2+" />
+  <img src="https://img.shields.io/badge/Screen%20Recording-Never%20Required-10A16F?style=flat-square" alt="Zero Screen Recording" />
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" />
+    <img src="https://img.shields.io/badge/License-MIT-0B0D12?style=flat-square" alt="MIT License" />
   </a>
 </p>
 
@@ -107,7 +107,7 @@ BarClearer is built with a strict **least-privilege** architecture — zero anal
 
 ### Option 1: Download Prebuilt Release
 
-1. Download `BarClearer-1.0.0-arm64.zip` from the [**Latest Release**](https://github.com/Longwind1984/BarClearer/releases/latest).
+1. Download `BarClearer-1.0.1-arm64.zip` from the [**Latest Release**](https://github.com/Longwind1984/BarClearer/releases/latest).
 2. Unzip and move **`BarClearer.app`** into `/Applications/` *(required for `MenuBarAgent` bundle recognition and `SMAppService.mainApp` Launch at Login)*.
 3. Because the prebuilt release uses an ad-hoc signature (no paid Developer ID notarization), clear the download quarantine attribute on first launch:
    ```bash
